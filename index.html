@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John A. Hunnes · Professor of Economics, University of Agder</title>
+<meta name="description" content="John A. Hunnes, professor of economics at the University of Agder. Economic history, financial crises, business ethics and sustainability.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #66645e;
+    --faint: #8d8a82;
+    --line: #e6e2d9;
+    --accent: #e8b800;
+    --accent-soft: #fbf1c7;
+    --link: #1f4e79;
+    --chip: #f1eee6;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171a;
+      --surface: #1f1f23;
+      --text: #ecebe6;
+      --muted: #a9a69d;
+      --faint: #85827a;
+      --line: #2f2f34;
+      --accent-soft: #3a3214;
+      --link: #8fbbe6;
+      --chip: #2a2a2f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .site { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: 15px; }
+  .site .name { font-family: var(--serif); font-size: 18px; color: var(--text); text-decoration: none; }
+  .site nav a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+  .site nav a[aria-current] { color: var(--text); font-weight: 600; }
+  .site nav a:hover { color: var(--text); }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: start; padding: 48px 0 40px; }
+  .portrait { width: 220px; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--chip); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait .initials {
+    width: 100%; height: 100%; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 64px; color: var(--faint);
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(36px, 5.5vw, 52px); line-height: 1.08; margin: 0;
+  }
+  h1::after { content: ""; display: block; width: 72px; height: 5px; background: var(--accent); margin-top: 16px; border-radius: 2px; }
+  .role { font-size: 18px; color: var(--muted); margin: 16px 0 14px; }
+  .bio { margin: 0 0 22px; max-width: 58ch; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
+    color: var(--text); background: var(--surface);
+  }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Sections */
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0 0 20px; }
+  .eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; font-weight: 600; }
+
+  .interests { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .recent { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .recent ol { list-style: none; margin: 0; padding: 0; }
+  .recent li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .recent li:first-child { border-top: 0; padding-top: 0; }
+  .recent .t { font-weight: 600; line-height: 1.4; }
+  .recent .t a { color: var(--text); text-decoration: none; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s; }
+  .recent .t a:hover, .recent .t a:focus-visible { background-size: 100% 2px; outline: none; }
+  .recent .en { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 15px; }
+  .recent .m { color: var(--faint); font-size: 14px; margin-top: 2px; }
+  .more { display: inline-block; margin-top: 22px; font-weight: 600; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+
+  .books { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .books .card { display: block; text-decoration: none; color: inherit; border-left: 4px solid var(--accent); }
+  .books .card:hover { border-color: var(--accent); }
+  .books .card .y { color: var(--faint); font-size: 14px; }
+
+  .profiles { display: flex; gap: 8px; flex-wrap: wrap; }
+  .profiles a {
+    text-decoration: none; color: var(--text); background: var(--chip);
+    border-radius: 999px; padding: 7px 14px; font-size: 14.5px;
+  }
+  .profiles a:hover { background: var(--accent-soft); }
+
+  .contact { display: grid; grid-template-columns: 140px 1fr; gap: 10px 20px; margin: 0; }
+  .contact dt { color: var(--faint); font-size: 14px; padding-top: 1px; }
+  .contact dd { margin: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--faint); font-size: 13px; }
+
+  @media (max-width: 680px) {
+    .intro { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+    .portrait { width: 150px; }
+    .interests, .recent, .books { grid-template-columns: 1fr; }
+    .recent { gap: 32px; }
+    .contact { grid-template-columns: 1fr; gap: 2px; }
+    .contact dd { margin-bottom: 12px; }
+    .site nav a { margin-left: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="site">
+    <a class="name" href="index.html">John A. Hunnes</a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research-and-writing.html">Research and Writing</a>
+    </nav>
+  </div>
+
+  <div class="intro">
+    <!-- Portrait: photo.jpg next to this file. If it's missing, initials are shown instead. -->
+    <div class="portrait">
+      <img src="photo.jpg" alt="Portrait of John A. Hunnes" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'initials',textContent:'JH'}))">
+    </div>
+    <div>
+      <h1>John A. Hunnes</h1>
+      <p class="role">Professor of Economics, University of Agder</p>
+      <p class="bio">I am a professor of economics at the Department of Economics and Finance, part of the
+        <a href="https://www.uia.no/english/about-uia/faculty/school-of-business-and-law/">School of Business and Law</a> at the
+        <a href="https://www.uia.no/english/index.html">University of Agder (UiA)</a>. I write about economic history, financial crises,
+        business ethics and sustainability, both for academic journals and for Norwegian newspapers.</p>
+      <div class="actions">
+        <a class="btn primary" href="research-and-writing.html">Research and writing →</a>
+        <a class="btn" href="https://drive.google.com/file/d/1ek7te3N5stCELobWk01UP6WUzaZvbe5N/view?usp=sharing">CV (PDF)</a>
+        <a class="btn" href="mailto:john.a.hunnes@uia.no">Email me</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <p class="eyebrow">Academic interests</p>
+    <div class="interests">
+      <div class="card">
+        <h3>Economic history</h3>
+        <p>Globalization and the international economic order, particularly from the nineteenth century to the present, and financial and economic crises.</p>
+      </div>
+      <div class="card">
+        <h3>Economics and ethics</h3>
+        <p>Business ethics, corporate responsibility and sustainability.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent writing</h2>
+    <div class="recent">
+      <div>
+        <p class="eyebrow">Journal articles</p>
+        <ol id="recent-articles"></ol>
+      </div>
+      <div>
+        <p class="eyebrow">Op-eds &amp; commentary</p>
+        <ol id="recent-opeds"></ol>
+      </div>
+    </div>
+    <a class="more" id="see-all" href="research-and-writing.html">See all research and writing →</a>
+  </section>
+
+  <section>
+    <h2>Books</h2>
+    <div class="books" id="books"></div>
+  </section>
+
+  <section>
+    <h2>Elsewhere</h2>
+    <div class="profiles">
+      <a href="https://www.uia.no/english/about-uia/employees/arngrimh/index.html">University profile</a>
+      <a href="https://scholar.google.com/citations?user=uM9khw4AAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://orcid.org/0000-0003-0904-263X">ORCID</a>
+      <a href="https://www.researchgate.net/profile/John_Arngrim_Hunnes">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/john-a-hunnes-b4772b17b">LinkedIn</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <dl class="contact">
+      <dt>Email</dt>
+      <dd><a href="mailto:john.a.hunnes@uia.no">john.a.hunnes@uia.no</a></dd>
+      <dt>Mobile</dt>
+      <dd><a href="tel:+4747950600">+47 479 50 600</a></dd>
+      <dt>Office</dt>
+      <dd><a href="https://link.mazemap.com/QBCVa4kN">Universitetsveien 17, office 17-121</a></dd>
+      <dt>Postal address</dt>
+      <dd>School of Business and Law, Service box 422, N-4604 Kristiansand, Norway</dd>
+    </dl>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>© John A. Hunnes</footer>
+</div>
+
+<script src="pubs.js"></script>
+<script>
+// Fills "Recent writing" and "Books" from the shared list in pubs.js,
+// so new entries show up here automatically.
+(function () {
+  if (typeof PUBS === "undefined") return;
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const key = (p) => p.d || `${p.y}-00-00`;
+  const newest = (t, n) => PUBS.filter(p => p.t === t).sort((a, b) => key(b).localeCompare(key(a))).slice(0, n);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function item(p, metaText) {
+    const li = el("li");
+    const t = el("div", "t");
+    if (p.u) { const a = el("a", null, p.ti); a.href = p.u; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
+    else t.textContent = p.ti;
+    li.append(t);
+    if (p.en) li.append(el("div", "en", p.en));
+    li.append(el("div", "m", metaText));
+    return li;
+  }
+
+  const arts = document.getElementById("recent-articles");
+  newest("article", 4).forEach(p => arts.append(item(p, `${p.v}, ${p.y}`)));
+
+  const opeds = document.getElementById("recent-opeds");
+  newest("oped", 4).forEach(p => {
+    if (!p.d) { opeds.append(item(p, `${p.v}, ${p.y}`)); return; }
+    const [y, m, d] = p.d.split("-");
+    opeds.append(item(p, `${p.v}, ${+d} ${MONTHS[+m - 1]} ${y}`));
+  });
+
+  const books = document.getElementById("books");
+  newest("book", 10).forEach(p => {
+    const c = el(p.u ? "a" : "div", "card");
+    if (p.u) { c.href = p.u; c.target = "_blank"; c.rel = "noopener"; }
+    c.append(el("h3", null, p.ti));
+    if (p.en) c.append(el("p", null, p.en));
+    c.append(el("p", "y", `${p.y} · with ${p.w} · ${p.v}`));
+    books.append(c);
+  });
+
+})();
+</script>
+</body>
+</html>
